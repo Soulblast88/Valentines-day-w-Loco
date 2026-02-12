@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pentru Loco ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+overflow:hidden;
+color:white;
+background:linear-gradient(-45deg,#1a001f,#4b0039,#800040,#33001a);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+width:90%;
+max-width:420px;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(25px);
+border-radius:25px;
+padding:35px 25px;
+text-align:center;
+box-shadow:0 0 50px rgba(255,0,120,0.4);
+}
+
+h1{
+font-size:24px;
+margin-bottom:20px;
+color:#ffccd9;
+}
+
+p{
+font-size:17px;
+line-height:1.6;
+min-height:140px;
+white-space:pre-line;
+}
+
+.buttons{
+margin-top:20px;
+position:relative;
+height:60px;
+}
+
+button{
+padding:14px 28px;
+border:none;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+position:absolute;
+transition:0.2s;
+}
+
+#yesBtn{
+background:white;
+color:#ff0066;
+left:20%;
+}
+
+#noBtn{
+background:#ff4d6d;
+color:white;
+right:20%;
+}
+
+.final{
+margin-top:20px;
+font-size:22px;
+display:none;
+animation:fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+top:-10px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(720deg);
+opacity:0;
+}
+}
+
+iframe{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Pentru Loco ❤️</h1>
+<p id="text"></p>
+<button onclick="start()" id="startBtn" style="position:static;background:linear-gradient(45deg,#ff0066,#ff4da6);color:white;">
+Deschide scrisoarea 💌
+</button>
+
+<div class="buttons" id="choice" style="display:none;">
+<button id="yesBtn" onclick="celebrate()">DA ❤️</button>
+<button id="noBtn">NU 😅</button>
+</div>
+
+<div class="final" id="finalMsg">
+TE IUBESC, LOCO ❤️<br>
+Ne vedem la mine la 12:00 💍✨
+</div>
+</div>
+
+<iframe id="music"
+src="https://www.youtube.com/embed/C45bzKXjnno?autoplay=1&loop=1&playlist=C45bzKXjnno"
+allow="autoplay">
+</iframe>
+
+<script>
+const message = `Loco,
+
+De fiecare dată când sunt lângă tine,
+simt că lumea devine mai frumoasă.
+
+Vreau să fii Valentine-ul meu.
+
+Te invit la mine acasă,
+la ora 12:00.
+
+Ce spui?`;
+
+let i=0;
+
+function start(){
+document.getElementById("startBtn").style.display="none";
+document.getElementById("music").style.display="block";
+type();
+}
+
+function type(){
+if(i<message.length){
+document.getElementById("text").innerHTML+=message.charAt(i);
+i++;
+setTimeout(type,35);
+}else{
+document.getElementById("choice").style.display="block";
+}
+}
+
+/* Butonul NU fuge */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("touchstart",moveButton);
+noBtn.addEventListener("mouseover",moveButton);
+
+function moveButton(){
+const x=Math.random()*200-100;
+const y=Math.random()*100-50;
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function celebrate(){
+document.getElementById("choice").style.display="none";
+document.getElementById("finalMsg").style.display="block";
+
+for(let i=0;i<70;i++){
+let conf=document.createElement("div");
+conf.classList.add("confetti");
+conf.style.left=Math.random()*100+"vw";
+conf.style.background=`hsl(${Math.random()*360},100%,70%)`;
+conf.style.animationDuration=(Math.random()*2+2)+"s";
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),3000);
+}
+}
+</script>
+
+</body>
+</html>
